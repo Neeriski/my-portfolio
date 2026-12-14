@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Sahil Giri, Data Science and Business Analytics graduate with experience in digital marketing, lead generation, MLOps and web design.">
+  <meta name="theme-color" content="#f5f6f4">
+  <title>Sahil Giri — Data, Technology & Business</title>
+  <style>
+    :root {
+      --bg:#f5f6f4; --paper:#fff; --ink:#17232d; --muted:#5d6a73;
+      --line:#dce2df; --accent:#176b58; --accent-soft:#e6f1ed;
+      --navy:#203544; --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topbar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:14px;font-weight:800;letter-spacing:.11em}
+    .brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}
+    .navlinks a:hover{color:var(--accent)}
+    .hero{padding:94px 0 74px;display:grid;grid-template-columns:1.4fr .6fr;gap:50px;align-items:center}
+    .eyebrow,.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
+    h1{font-size:clamp(42px,6.5vw,72px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 20px;font-weight:750}
+    .hero-copy{font-size:18px;line-height:1.7;color:var(--muted);max-width:680px}
+    .hero-aside{border-left:2px solid var(--accent);padding:8px 0 8px 22px}
+    .hero-aside p{margin:0 0 13px;color:var(--muted);font-size:14px}
+    .hero-aside strong{display:block;color:var(--ink);font-size:14px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border:1px solid var(--navy);border-radius:4px;font-size:13px;font-weight:700}
+    .btn.primary{background:var(--navy);color:#fff}
+    .btn:hover{border-color:var(--accent);color:var(--accent)}
+    .btn.primary:hover{background:var(--accent);color:#fff}
+    .proof{background:var(--navy);color:#fff}
+    .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:23px 0}
+    .proof-item{padding:4px 28px;border-left:1px solid #ffffff35}
+    .proof-item:first-child{border-left:0;padding-left:0}
+    .proof-item strong{display:block;font-size:27px;line-height:1.2}
+    .proof-item span{font-size:12px;color:#d1dce2}
+    section{padding:76px 0;border-bottom:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
+    h2{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-.045em;margin:8px 0 0}
+    .section-intro{max-width:470px;color:var(--muted);font-size:14px;margin:0}
+    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+    .prose{font-size:17px;color:#42515b;max-width:700px}
+    .prose p{margin:0 0 15px}
+    .info-card,.project,.credential,.skill-card{background:var(--paper);border:1px solid var(--line);border-radius:6px}
+    .info-card{padding:24px}
+    .info-card h3,.skill-card h3{margin:0 0 15px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+    .info-row{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+    .info-row:first-of-type{border-top:0}
+    .info-row span{display:block;color:var(--muted);font-size:12px}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{padding:25px;display:flex;flex-direction:column;min-height:230px}
+    .project-type{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:800}
+    .project h3{font-size:21px;line-height:1.25;margin:12px 0 9px;letter-spacing:-.025em}
+    .project p{font-size:14px;color:var(--muted);margin:0 0 18px}
+    .tools{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;font-size:11px;color:#51616b}
+    .project-link{margin-top:17px;font-size:13px;font-weight:700;color:var(--accent)}
+    .experience{display:grid;grid-template-columns:210px 1fr;gap:30px;padding:25px 0;border-top:1px solid var(--line)}
+    .experience:first-of-type{border-top:0}
+    .date{font-size:12px;color:var(--muted)}
+    .experience h3{font-size:19px;margin:0 0 5px}
+    .experience p,.experience li{font-size:14px;color:var(--muted)}
+    .experience ul{padding-left:18px;margin:10px 0 0}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .skill-card{padding:22px}
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:var(--accent-soft);color:#235a4d;padding:6px 10px;border-radius:3px;font-size:12px}
+    .credential-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .credential{padding:19px 21px}
+    .credential strong{display:block;font-size:14px;line-height:1.4}
+    .credential span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+    .credential-note{color:var(--muted);font-size:12px;margin:14px 0 0}
+    .contact-panel{background:var(--paper);border:1px solid var(--line);padding:32px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .contact-panel p{color:var(--muted);font-size:14px;margin:8px 0 0}
+    footer{padding:24px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 34px,var(--max))}
+      .nav{height:auto;min-height:66px;align-items:flex-start;padding:18px 0;gap:16px;flex-direction:column}
+      .navlinks{width:100%;gap:17px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+      .hero{grid-template-columns:1fr;padding:65px 0 52px;gap:30px}
+      .hero-aside{max-width:480px}
+      .proof-grid{grid-template-columns:1fr;gap:16px;padding:20px 0}
+      .proof-item,.proof-item:first-child{border-left:0;border-top:1px solid #ffffff35;padding:13px 0 0}
+      .proof-item:first-child{border-top:0}
+      section{padding:58px 0}
+      .section-head{display:block}
+      .section-intro{margin-top:13px}
+      .about-grid,.project-grid,.skills-grid,.credential-grid{grid-template-columns:1fr}
+      .experience{grid-template-columns:1fr;gap:7px}
+      .contact-panel{display:block;padding:25px}
+      .contact-panel .actions{margin-top:20px}
+      footer{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#home">SAHIL GIRI<span>.</span></a>
+    <div class="navlinks"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></div>
+  </nav></div>
+
+  <main id="home">
+    <header class="wrap hero">
+      <div>
+        <div class="eyebrow">Data Science &amp; Business Analytics · Mumbai, India</div>
+        <h1>Analytical thinking.<br>Practical execution.</h1>
+        <p class="hero-copy">I’m Sahil Giri, a Data Science and Business Analytics graduate with experience in digital marketing, lead generation and website design, supported by hands-on academic work in machine learning and MLOps.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View selected work</a>
+          <a class="btn" href="mailto:girisahil190@gmail.com">Contact me</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <p><strong>Focus areas</strong>Data &amp; Business Analytics<br>Digital Marketing<br>Web Design<br>Machine Learning &amp; MLOps</p>
+        <p><strong>Currently open to</strong>Internship and full-time opportunities</p>
+        <p><strong>Based in</strong>Mumbai, Maharashtra, India</p>
+      </aside>
+    </header>
+
+    <div class="proof"><div class="wrap proof-grid">
+      <div class="proof-item"><strong>500+</strong><span>Leads generated through web scraping at SealX</span></div>
+      <div class="proof-item"><strong>7.5 / 10</strong><span>B.Sc. CGPA</span></div>
+      <div class="proof-item"><strong>2026</strong><span>Graduation year</span></div>
+    </div></div>
+
+    <section id="about"><div class="wrap">
+      <div class="section-head"><div><div class="section-label">01 / Profile</div><h2>About me</h2></div><p class="section-intro">A multidisciplinary foundation combining analytical skills, technical curiosity and an understanding of business needs.</p></div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>I’m a graduate in <strong>Data Science and Business Analytics</strong> from SDBI. My experience includes digital prospecting and outreach automation, website design, and an MLOps capstone project.</p>
+          <p>During my internship at SealX Technologies, I generated more than 500 leads through web scraping and automated cold-email outreach. I have also designed the website for Zaara Designs and worked with MLflow, DVC and FastAPI in an academic technical project.</p>
+          <p>I’m interested in roles where data, technology and business problem-solving intersect.</p>
+        </div>
+        <aside class="info-card">
+          <h3>Education</h3>
+          <div class="info-row"><strong>B.Sc. Data Science and Business Analytics</strong><span>SDBI · 2026 · CGPA 7.5/10</span></div>
+          <div class="info-row"><strong>Higher Secondary Certificate</strong><span>Commerce with Mathematics · Thakur College of Science and Commerce · 2023</span></div>
+          <div class="info-row"><strong>Contact</strong><span>girisahil190@gmail.com</span></div>
+        </aside>
+      </div>
+    </div></section>
+
+    <section id="work"><div class="wrap">
+      <div class="section-head"><div><div class="section-label">02 / Selected work</div><h2>Projects &amp; applied work</h2></div><p class="section-intro">A focused selection of work. Each entry distinguishes professional experience, independent design work and an academic technical project.</p></div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="project-type">Professional experience · Digital marketing</div>
+          <h3>Lead generation through web scraping</h3>
+          <p>Generated more than 500 leads through web scraping during my Digital Marketing Internship at SealX Technologies. Automated cold-email outreach to streamline prospect communication.</p>
+          <div class="tools">Web scraping · Lead generation · Cold-email automation</div>
+        </article>
+        <article class="project">
+          <div class="project-type">Academic project · Machine learning</div>
+          <h3>MLOps capstone</h3>
+          <p>Developed a machine-learning workflow and explored experiment tracking, data and pipeline versioning, and model serving through an API.</p>
+          <div class="tools">MLflow · DVC · FastAPI</div>
+        </article>
+        <article class="project">
+          <div class="project-type">Web design · Independent work</div>
+          <h3>Zaara Designs website</h3>
+          <p>Designed the Zaara Designs website, with a focus on presenting the brand through a clear structure and considered visual experience.</p>
+          <div class="tools">Website design · Visual presentation · User experience</div>
+          <a class="project-link" href="https://www.zaaradesigns.com/" target="_blank" rel="noopener noreferrer">Visit Zaara Designs website ↗</a>
+        </article>
+      </div>
+    </div></section>
+
+    <section id="experience"><div class="wrap">
+      <div class="section-head"><div><div class="section-label">03 / Experience</div><h2>Professional experience</h2></div><p class="section-intro">Employment and independent work are listed separately from guided learning simulations.</p></div>
+      <article class="experience">
+        <div class="date">9 JUNE 2025 — 8 SEPTEMBER 2025</div>
+        <div><h3>Digital Marketing Intern · SealX Technologies Pvt. Ltd.</h3><ul>
+          <li>Generated 500+ leads through web scraping.</li>
+          <li>Automated cold-email outreach to streamline prospect communication.</li>
+          <li>Contributed to digital prospecting and lead-generation activities.</li>
+        </ul></div>
+      </article>
+      <article class="experience">
+        <div class="date">INDEPENDENT WEB DESIGN WORK</div>
+        <div><h3>Web Designer · Zaara Designs</h3><p>Designed the Zaara Designs website, focusing on site structure, visual presentation and user experience. <a href="https://www.zaaradesigns.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700">View website ↗</a></p></div>
+      </article>
+    </div></section>
+
+    <section id="skills"><div class="wrap">
+      <div class="section-head"><div><div class="section-label">04 / Capabilities</div><h2>Skills &amp; tools</h2></div><p class="section-intro">Grouped by area so visitors can quickly understand the tools and capabilities represented in my work.</p></div>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>Programming &amp; analytics</h3><div class="skill-list"><span class="skill">Python</span><span class="skill">SQL</span><span class="skill">Data Analysis</span><span class="skill">Business Analytics</span><span class="skill">Machine Learning</span><span class="skill">Power BI</span><span class="skill">R</span></div></div>
+        <div class="skill-card"><h3>Development &amp; MLOps</h3><div class="skill-list"><span class="skill">FastAPI</span><span class="skill">MLflow</span><span class="skill">DVC</span><span class="skill">Docker</span><span class="skill">Git</span><span class="skill">MongoDB</span></div></div>
+        <div class="skill-card"><h3>Digital marketing</h3><div class="skill-list"><span class="skill">Web Scraping</span><span class="skill">Lead Generation</span><span class="skill">Cold-email Automation</span><span class="skill">Prospect Research</span></div></div>
+        <div class="skill-card"><h3>Web &amp; professional</h3><div class="skill-list"><span class="skill">Website Design</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">Analytical Thinking</span><span class="skill">Problem Solving</span><span class="skill">Business Communication</span></div></div>
+      </div>
+    </div></section>
+
+    <section id="credentials"><div class="wrap">
+      <div class="section-head"><div><div class="section-label">05 / Professional development</div><h2>Certifications &amp; simulations</h2></div><p class="section-intro">Completed Forage programmes are presented as guided virtual job simulations, separate from employment and internships.</p></div>
+      <h3 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Data &amp; analytics · Forage</h3>
+      <div class="credential-grid">
+        <div class="credential"><strong>Quantium — Data Analytics Job Simulation</strong><span>Completed 28 May 2025 · Guided virtual job simulation</span></div>
+        <div class="credential"><strong>BCG X — Data Science Job Simulation</strong><span>Completed 28 May 2025 · Guided virtual job simulation</span></div>
+        <div class="credential"><strong>Lloyds Banking Group — Data Science Job Simulation</strong><span>Completed 28 May 2025 · Guided virtual job simulation</span></div>
+        <div class="credential"><strong>British Airways — Data Science Job Simulation</strong><span>Completed 2 February 2025 · Guided virtual job simulation</span></div>
+      </div>
+      <h3 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:27px">Cybersecurity · Forage</h3>
+      <div class="credential-grid">
+        <div class="credential"><strong>Tata — Cybersecurity Analyst</strong><span>Completed 28 May 2025 · Guided virtual job simulation</span></div>
+        <div class="credential"><strong>Datacom — Cyber Security Operations</strong><span>Completed 28 May 2025 · Guided virtual job simulation</span></div>
+        <div class="credential"><strong>ANZ — Cyber Security Management</strong><span>Completed 28 May 2025 · Guided virtual job simulation</span></div>
+      </div>
+      <h3 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:27px">Certificate</h3>
+      <div class="credential-grid">
+        <div class="credential"><strong>Google Cloud — Introduction to Generative AI</strong><span>Completion badge · 4 April 2024</span></div>
+      </div>
+    </div></section>
+
+    <section id="contact"><div class="wrap">
+      <div class="contact-panel">
+        <div><div class="section-label">06 / Contact</div><h2>Let’s connect.</h2><p>Open to internship and full-time opportunities across analytics, technology, business and digital roles.</p></div>
+        <div class="actions"><a class="btn primary" href="mailto:girisahil190@gmail.com">Email Sahil</a><a class="btn" href="https://www.linkedin.com/in/sahil-giri-931772287/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="wrap"><span>© 2026 Sahil Giri</span><span>Mumbai, India · Data · Technology · Business</span></footer>
+</body></html>
